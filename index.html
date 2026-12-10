@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>The 6000 Investments &mdash; Ondangwa, Namibia</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dk:#07111e; --dk2:#0c1c32; --or:#e87820; --or2:#f59a3a;
+  --bg:#f5f7fb; --wh:#fff; --tx:#07152e; --bd:#e2e6f0;
+  --mid:#4a5880; --mu:#8898b8;
+  --NAV:56px; --TAB:46px; --FT:44px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--dk);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+#shell{display:flex;flex-direction:column;min-height:100dvh}
+
+/* ── TOPBAR ── */
+#bar{height:var(--NAV);flex-shrink:0;background:var(--dk);border-bottom:1px solid rgba(232,120,32,.18);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,64px);position:sticky;top:0;z-index:9999;gap:16px}
+.bar-logo{cursor:pointer;display:flex;align-items:center}
+.bar-logo img{height:36px;width:auto;object-fit:contain;}
+.bar-i{display:flex;align-items:center;gap:clamp(8px,1.8vw,20px);font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.bar-i a{color:rgba(255,255,255,.55);transition:color .18s;padding:3px 8px;border:1px solid rgba(255,255,255,.1);border-radius:1px}.bar-i a:hover{color:var(--or2);border-color:rgba(232,120,32,.4)}
+.bar-i .sep{color:rgba(255,255,255,.15);margin:0 2px}
+
+/* ── TABNAV ── */
+#nav{height:var(--TAB);flex-shrink:0;background:var(--wh);border-bottom:1px solid var(--bd);display:flex;align-items:stretch;padding:0 clamp(20px,5vw,64px);overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--NAV);z-index:9998;box-shadow:0 1px 12px rgba(7,17,30,.07)}
+#nav::-webkit-scrollbar{display:none}
+.tab{font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu);padding:0 clamp(12px,2vw,24px);height:100%;flex-shrink:0;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;white-space:nowrap}
+.tab:hover{color:var(--tx)}.tab.on{color:var(--or);border-bottom-color:var(--or);font-weight:600}
+#ncta{margin-left:auto;flex-shrink:0;align-self:center;background:var(--or);color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;padding:0 20px;height:32px;border:none;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background .18s}
+#ncta:hover{background:var(--or2)}
+
+/* ── PAGE ENGINE ── */
+#pages{flex:1;overflow:hidden}
+.pg{display:none}
+.pg.on{display:block;height:calc(100dvh - var(--NAV) - var(--TAB) - var(--FT));overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#pg-home.on{display:block;height:auto;min-height:calc(100dvh - var(--NAV) - var(--TAB) - var(--FT));overflow-y:auto}
+#pg-contact.on{display:grid;grid-template-columns:1fr 1fr;height:calc(100dvh - var(--NAV) - var(--TAB) - var(--FT));overflow:hidden}
+
+/* ── FOOTER ── */
+#ft{height:var(--FT);flex-shrink:0;background:var(--dk);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,64px)}
+.ft-l{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.68rem;letter-spacing:3px;color:rgba(255,255,255,.12);text-transform:uppercase}
+.ft-r{font-size:.56rem;color:rgba(255,255,255,.1)}
+
+/* ── ATOMS ── */
+.ey{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:4px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ey::before{content:'';width:18px;height:2px;background:var(--or);flex-shrink:0}
+.ey-or{color:var(--or)}.ey-wh{color:rgba(255,255,255,.38)}.ey-wh::before{background:rgba(255,255,255,.25)}.ey-mu{color:var(--mu)}
+.dsp{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.5px}
+.btn{font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:11px 24px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.b-or{background:var(--or);color:#fff;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}.b-or:hover{background:var(--or2);transform:translateY(-2px)}
+.b-wh{background:var(--wh);color:var(--tx);clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}.b-wh:hover{background:#fff8f0;transform:translateY(-2px)}
+.b-ol{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:10px 22px}.b-ol:hover{border-color:rgba(255,255,255,.7);transform:translateY(-2px)}
+.b-sm{font-size:.68rem;padding:9px 18px}
+.pad{padding:clamp(64px,8vw,96px) clamp(20px,5vw,64px)}
+.pad-sm{padding:clamp(40px,5vw,56px) clamp(20px,5vw,64px)}
+
+/* ══════════ HOME ══════════ */
+#pg-home{background:var(--wh)}
+
+.hero{background:var(--dk);min-height:calc(100dvh - var(--NAV) - var(--TAB) - var(--FT));display:grid;grid-template-columns:50% 50%;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:52px 52px;animation:gd 28s linear infinite;pointer-events:none}
+@keyframes gd{from{background-position:0 0}to{background-position:52px 52px}}
+.hero-l{padding:clamp(48px,7vh,88px) clamp(20px,5vw,64px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-logo{width:min(460px,82%);margin-bottom:24px;position:relative;animation:fadeIn .6s ease .1s both}
+.hero-logo::before{content:none}
+.hero-logo img{width:100%;height:auto;object-fit:contain;}
+.hero-logo:hover img{opacity:.9;}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(.95rem,1.8vw,1.25rem);color:rgba(255,255,255,.52);margin-bottom:6px;animation:fup .6s ease .4s both}
+.hero-tag strong{color:var(--or2)}
+.hero-desc{font-size:clamp(.78rem,1.2vw,.86rem);color:rgba(255,255,255,.34);line-height:1.92;max-width:370px;margin-bottom:28px;animation:fup .6s ease .52s both}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;animation:fup .6s ease .62s both}
+.hero-kpis{display:flex;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);animation:fup .6s ease .76s both}
+.kpi{padding:0 18px;border-right:1px solid rgba(255,255,255,.07);text-align:center}.kpi:first-child{padding-left:0}.kpi:last-child{border:none}
+.kn{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--or2);line-height:1}
+.kl{font-size:.5rem;letter-spacing:2px;color:rgba(255,255,255,.24);text-transform:uppercase;margin-top:3px}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{filter:brightness(.72);transition:transform .9s,filter .7s}
+.hero-r:hover img{transform:scale(1.03);filter:brightness(.86)}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,17,30,.5) 0%,transparent 30%,transparent 70%,rgba(7,17,30,.2) 100%)}
+.hero-badge{position:absolute;bottom:22px;right:22px;background:rgba(7,17,30,.8);border:1px solid rgba(232,120,32,.22);padding:10px 15px;backdrop-filter:blur(6px)}
+.hero-badge b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.9rem;color:#fff;text-transform:uppercase;display:block}
+.hero-badge span{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;color:var(--or2);text-transform:uppercase}
+
+/* Home: division teasers */
+.home-divs{background:var(--bg)}
+.div-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--dk);margin-top:36px}
+.dc{position:relative;overflow:hidden;height:clamp(320px,38vw,460px);cursor:pointer}
+.dc img{filter:brightness(.55);transition:transform .8s,filter .6s}
+.dc:hover img{transform:scale(1.06);filter:brightness(.78)}
+.dc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,17,30,.96) 0%,rgba(7,17,30,.45) 42%,rgba(7,17,30,.1) 100%);transition:background .4s}
+.dc:hover .dc-ov{background:linear-gradient(to top,rgba(7,17,30,.98) 0%,rgba(7,17,30,.6) 52%,rgba(7,17,30,.15) 100%)}
+.dc-body{position:absolute;bottom:0;left:0;right:0;padding:clamp(22px,3vw,36px)}
+.dc-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:5rem;color:rgba(255,255,255,.06);line-height:1;position:absolute;top:14px;right:16px}
+.dc-tag{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:3px;color:var(--or2);text-transform:uppercase;margin-bottom:7px}
+.dc-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.5rem,2.6vw,2rem);color:#fff;text-transform:uppercase;line-height:.95;margin-bottom:9px}
+.dc-desc{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .3s}
+.dc:hover .dc-desc{max-height:80px;opacity:1}
+.dc-bar{width:26px;height:2px;background:var(--or);margin-top:12px;transition:width .4s}.dc:hover .dc-bar{width:56px}
+.dc-cta{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2px;color:var(--or2);text-transform:uppercase;margin-top:10px;opacity:0;transform:translateY(6px);transition:all .3s;display:flex;align-items:center;gap:5px}
+.dc:hover .dc-cta{opacity:1;transform:none}
+
+/* Home: stats */
+.home-stats{background:var(--dk);position:relative;overflow:hidden}
+.home-stats::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.stats-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px;position:relative;z-index:1}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);position:relative;z-index:1}
+.sb{background:var(--dk);padding:clamp(24px,3vw,38px) 20px;text-align:center;transition:background .2s}.sb:hover{background:var(--dk2)}
+.sb-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,3.2rem);color:var(--or2);line-height:1}
+.sb-l{font-size:.58rem;letter-spacing:2.5px;color:rgba(255,255,255,.28);text-transform:uppercase;margin-top:5px}
+
+/* Home: clients */
+.home-cli{background:var(--wh);border-top:1px solid var(--bd);overflow:hidden}
+.cli-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.lmw{position:relative;overflow:hidden}
+.lmw::before,.lmw::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.lmw::before{left:0;background:linear-gradient(to right,var(--wh),transparent)}.lmw::after{right:0;background:linear-gradient(to left,var(--wh),transparent)}
+.lm{display:flex;align-items:center;white-space:nowrap;animation:mq 30s linear infinite}.lm:hover{animation-play-state:paused}.lm.r{animation-direction:reverse}
+.lc{flex-shrink:0;width:144px;height:68px;margin:0 9px;background:var(--wh);border:1px solid var(--bd);border-radius:2px;display:flex;align-items:center;justify-content:center;padding:10px 13px;transition:all .24s}
+.lc:hover{border-color:var(--or);box-shadow:0 3px 12px rgba(232,120,32,.12);transform:translateY(-2px)}
+.lc img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.cli-list{margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--bd)}
+.ci{padding:9px 13px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:7px;transition:background .16s}
+.ci:hover{background:var(--bg)}.ci:nth-child(5n){border-right:none}
+.ci-dot{width:4px;height:4px;border-radius:1px;background:var(--or);flex-shrink:0}
+.ci-nm{font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx)}
+
+/* Home: CTA */
+.home-cta{background:var(--dk);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-h{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.7rem,3.2vw,2.8rem);color:#fff;text-transform:uppercase;line-height:.92;margin-bottom:8px}
+.cta-h em{color:var(--or2);font-style:normal}
+.cta-p{font-size:.84rem;color:rgba(255,255,255,.38);line-height:1.8;max-width:400px}
+.cta-btns{display:flex;gap:10px;flex-shrink:0}
+
+/* ══════════ ABOUT ══════════ */
+#pg-about{background:var(--bg)}
+.ab-hero{background:var(--dk);padding:clamp(56px,9vh,96px) clamp(20px,5vw,64px);position:relative;overflow:hidden}
+.ab-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.ab-wm{position:absolute;right:-10px;top:50%;transform:translateY(-50%);height:260px;width:auto;object-fit:contain;opacity:.055;filter:grayscale(1) brightness(10);pointer-events:none;animation:breathe 7s ease-in-out infinite}
+.ab-hero-inner{max-width:620px;position:relative;z-index:1}
+.ab-story{background:var(--wh);display:grid;grid-template-columns:1fr 360px;gap:clamp(44px,6vw,80px);align-items:start}
+.md-row{display:flex;align-items:center;gap:20px;background:var(--dk2);padding:18px 20px;border-left:3px solid var(--or);margin-bottom:20px;border-radius:4px}
+.md-icon{width:36px;height:36px;flex-shrink:0;background:rgba(232,120,32,.14);border:1px solid rgba(232,120,32,.28);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:.52rem;font-weight:700;color:var(--or2)}
+.md-nm{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;letter-spacing:.5px}
+.md-rl{font-size:.74rem;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.4}
+.sp{font-size:.9rem;color:#2a3a5c;line-height:1.9;margin-bottom:13px}.sp strong{color:#1a3a9a;font-weight:600}
+.facts-2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:20px}
+.fact{background:var(--bg);border-left:3px solid var(--or);padding:10px 12px}
+.fact-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.65rem;color:var(--or);line-height:1}
+.fact-l{font-size:.54rem;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-top:1px}
+.ab-photo{position:relative;overflow:hidden;height:clamp(200px,22vw,300px)}
+.ab-photo img{filter:brightness(.78);transition:transform .65s;object-fit:cover;object-position:center 30%}.ab-photo:hover img{transform:scale(1.04);filter:brightness(.9)}
+.ab-q{background:var(--dk2);padding:20px}
+.aq{font-size:.84rem;font-style:italic;color:rgba(255,255,255,.65);line-height:1.72;padding-left:11px;border-left:2px solid var(--or);margin-bottom:8px}
+.aq-nm{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.94rem;color:#fff}
+.aq-role{font-size:.54rem;letter-spacing:2px;color:var(--or2);text-transform:uppercase}
+.ab-mv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.04)}
+.mvc{padding:clamp(36px,5vw,56px) clamp(20px,4vw,44px);position:relative;overflow:hidden}
+.mvc.m{background:var(--dk2)}.mvc.v{background:var(--dk)}
+.mvc-bg{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:7rem;color:rgba(255,255,255,.022);line-height:.85;position:absolute;top:2px;right:10px;pointer-events:none}
+.mvc-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.2vw,2rem);color:#fff;text-transform:uppercase;line-height:.95;margin-bottom:12px}
+.mvc-b{font-size:.87rem;color:rgba(255,255,255,.55);line-height:1.86}
+.ab-team{display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
+.ab-team-img{position:relative;overflow:hidden;min-height:360px}
+.ab-team-img img{object-position:center top;filter:brightness(.83);transition:transform .8s}.ab-team-img:hover img{transform:scale(1.03)}
+.ab-team-r{background:var(--dk);padding:clamp(36px,5.5vw,60px) clamp(20px,5vw,52px);display:flex;flex-direction:column;justify-content:center}
+.team-rule{width:3px;height:40px;background:var(--or);margin-bottom:18px}
+.ts-row{display:flex;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.ts-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.7rem;color:var(--or2);line-height:1}
+.ts-l{font-size:.52rem;letter-spacing:2px;color:rgba(255,255,255,.28);text-transform:uppercase;margin-top:2px}
+
+/* ══════════ SERVICES ══════════
+   Rule: NEAT. Each division = header + body + photos. No mixing.
+   Backgrounds alternate: white → light → dark → white → light
+══════════════════════════════ */
+#pg-services{background:var(--wh)}
+.svc-hdr{background:var(--dk);padding:clamp(44px,7vh,72px) clamp(20px,5vw,64px);position:relative;overflow:hidden}
+.svc-hdr-wm{position:absolute;right:0;top:50%;transform:translateY(-50%);height:240px;width:auto;object-fit:contain;opacity:.06;filter:grayscale(1) brightness(10);pointer-events:none}
+
+/* ── Division wrapper ── */
+.div-sec{border-top:1px solid var(--bd)}
+.div-sec.wh{background:var(--wh)}.div-sec.bg{background:var(--bg)}.div-sec.dk{background:var(--dk);border-top-color:rgba(255,255,255,.06)}
+
+/* ── Division header block ─ label + title + intro + two-col ── */
+.div-head{padding:clamp(48px,6vw,72px) clamp(20px,5vw,64px)}
+
+/* small eyebrow */
+.div-ey{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:4px;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.div-ey::before{content:'';width:14px;height:2px;background:var(--or);flex-shrink:0}
+.div-ey-lt{color:var(--or)}.div-ey-dk{color:rgba(255,255,255,.35)}
+
+/* division number in background */
+.div-n-bg{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:7rem;color:rgba(232,120,32,.06);line-height:1;float:right;margin:-8px 0 -12px 16px}
+
+.div-title-lt{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.7rem,3.2vw,2.8rem);color:var(--tx);text-transform:uppercase;line-height:.9;margin-bottom:12px}
+.div-title-lt span{color:var(--or)}
+.div-title-dk{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.7rem,3.2vw,2.8rem);color:#fff;text-transform:uppercase;line-height:.9;margin-bottom:12px}
+.div-title-dk span{color:var(--or2)}
+
+.div-intro-lt{font-size:.88rem;color:var(--mid);line-height:1.9;max-width:640px;margin-bottom:24px}
+.div-intro-dk{font-size:.88rem;color:rgba(255,255,255,.48);line-height:1.9;max-width:640px;margin-bottom:24px}
+
+/* two columns: bullet list | stat boxes */
+.div-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+.bl{list-style:none}
+.bl li{font-size:.85rem;padding:7px 0;display:flex;align-items:flex-start;gap:9px;border-bottom:1px solid rgba(0,0,0,.06)}
+.bl li:last-child{border:none}
+.bl li::before{content:'';width:5px;height:5px;background:var(--or);border-radius:1px;flex-shrink:0;margin-top:6px}
+.bl-lt li{color:#3a4a70;border-bottom-color:rgba(0,0,0,.06)}
+.bl-dk li{color:rgba(255,255,255,.62);border-bottom-color:rgba(255,255,255,.06)}
+.kbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kb{padding:13px 15px;border-left:3px solid var(--or)}
+.kb-wh{background:var(--bg)}.kb-dk{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--or)}
+.kb-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.65rem;line-height:1}
+.kb-n-lt{color:var(--or)}.kb-n-dk{color:var(--or2)}
+.kb-l{font-size:.56rem;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.kb-l-lt{color:var(--mu)}.kb-l-dk{color:rgba(255,255,255,.36)}
+
+/* ── ACTION BUTTON below columns ── */
+.div-cta{margin-top:20px}
+
+/* ── PHOTO SECTIONS ── reduced heights, still large enough to see properly ── */
+
+/* Full-bleed banner: introduces a division (smaller than before) */
+.div-banner{position:relative;overflow:hidden;height:clamp(160px,18vw,220px)}
+.div-banner img{filter:brightness(.6)}
+.div-banner-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,17,30,.72),transparent 55%),linear-gradient(to top,rgba(7,17,30,.65),transparent 55%)}
+.div-banner-txt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,3vw,36px) clamp(20px,5vw,64px)}
+
+/* Feature layout: 1 big (left, 3/5) + 2 stacked (right, 2/5) */
+.feat-wrap{background:var(--dk)}
+.feat-main{display:grid;grid-template-columns:3fr 2fr;gap:3px}
+.feat-big{position:relative;overflow:hidden;height:clamp(300px,36vw,440px)}
+.feat-big img{filter:brightness(.72);transition:transform .7s,filter .5s}.feat-big:hover img{transform:scale(1.05);filter:brightness(.9)}
+.feat-stack{display:flex;flex-direction:column;gap:3px}
+.feat-sm{position:relative;overflow:hidden;flex:1;min-height:clamp(145px,17vw,215px)}
+.feat-sm img{filter:brightness(.72);transition:transform .65s,filter .45s}.feat-sm:hover img{transform:scale(1.06);filter:brightness(.9)}
+
+/* Row of 3 equal tall cards */
+.photo-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--dk)}
+.pr{position:relative;overflow:hidden;height:clamp(240px,26vw,320px)}
+.pr img{filter:brightness(.72);transition:transform .65s,filter .45s}.pr:hover img{transform:scale(1.06);filter:brightness(.9)}
+
+/* Photo label (shared) */
+.plbl{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,2vw,24px) 14px 10px;background:linear-gradient(transparent,rgba(7,17,30,.92))}
+.plbl b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.92rem;color:#fff;text-transform:uppercase;display:block}
+.plbl span{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:2px;color:var(--or2);text-transform:uppercase}
+
+/* Editorial panels: alternating half-photo / half-copy (CONSTRUCTION) */
+.ed-panel{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(360px,42vw,480px)}
+.ed-panel.flip{direction:rtl}.ed-panel.flip>*{direction:ltr}
+.ed-img{position:relative;overflow:hidden}
+.ed-img img{filter:brightness(.72);transition:transform .8s,filter .6s}.ed-img:hover img{transform:scale(1.04);filter:brightness(.9)}
+.ed-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,4.5vw,56px) clamp(20px,4vw,48px)}
+.ed-dk{background:var(--dk)}.ed-dk2{background:var(--dk2)}.ed-bg{background:var(--bg)}.ed-wh{background:var(--wh)}
+.ed-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:5rem;color:rgba(232,120,32,.07);line-height:1;margin-bottom:-8px}
+.ed-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.2vw,1.85rem);text-transform:uppercase;line-height:.95;margin-bottom:10px}
+.ed-t-dk{color:#fff}.ed-t-lt{color:var(--tx)}
+.ed-b{font-size:.85rem;line-height:1.86}
+.ed-b-dk{color:rgba(255,255,255,.55)}.ed-b-lt{color:var(--mid)}
+
+/* Drilling: big left + 2 stacked right */
+.drill-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:3px;background:var(--dk)}
+.drill-big{position:relative;overflow:hidden;min-height:clamp(340px,40vw,480px)}
+.drill-big img{filter:brightness(.78);transition:transform .7s}.drill-big:hover img{transform:scale(1.04);filter:brightness(.92)}
+.drill-side{display:flex;flex-direction:column;gap:3px}
+.drill-sm{position:relative;overflow:hidden;flex:1;min-height:clamp(165px,19vw,235px)}
+.drill-sm img{filter:brightness(.72);transition:transform .65s,filter .45s}.drill-sm:hover img{transform:scale(1.06);filter:brightness(.9)}
+
+/* Welding: single right-half photo in two-col layout */
+.photo-half{position:relative;overflow:hidden;min-height:clamp(320px,38vw,420px)}
+.photo-half img{filter:brightness(.75);transition:transform .7s,filter .5s}.photo-half:hover img{transform:scale(1.04);filter:brightness(.9)}
+
+/* ══════════ CONTACT ══════════ */
+.con-l{background:var(--dk);padding:clamp(32px,5.5vw,60px) clamp(20px,5vw,52px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;overflow-y:auto}
+.con-wm{position:absolute;bottom:-40px;right:-30px;height:200px;width:auto;opacity:.055;filter:grayscale(1) brightness(10);pointer-events:none;animation:breathe 8s ease-in-out 2s infinite}
+.con-rows{margin-top:20px;position:relative;z-index:1;display:flex;flex-direction:column;gap:15px}
+.con-row{display:flex;gap:12px;align-items:flex-start}
+.con-ic{width:33px;height:33px;flex-shrink:0;background:rgba(232,120,32,.1);border:1px solid rgba(232,120,32,.2);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:1px;color:var(--or2)}
+.con-lbl{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:2px;color:var(--or2);text-transform:uppercase}
+.con-val{font-size:.81rem;color:rgba(255,255,255,.65);margin-top:2px;line-height:1.55}
+.con-val a{transition:color .18s}.con-val a:hover{color:var(--or2)}
+.con-r{background:var(--bg);padding:clamp(32px,5.5vw,60px) clamp(20px,5vw,52px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.abtns{display:flex;flex-direction:column;gap:10px;max-width:300px;margin-top:18px}
+.abtn{display:flex;align-items:center;gap:12px;padding:14px 20px;font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.abtn:hover{transform:translateY(-2px)}.abtn svg{flex-shrink:0}
+.wa{background:#25D366;color:#fff;box-shadow:0 2px 10px rgba(37,211,102,.16)}.wa:hover{background:#20c55c;box-shadow:0 5px 18px rgba(37,211,102,.32)}
+.em{background:#EA4335;color:#fff;box-shadow:0 2px 10px rgba(234,67,53,.16)}.em:hover{background:#d63327;box-shadow:0 5px 18px rgba(234,67,53,.32)}
+
+/* KEYFRAMES */
+@keyframes fup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes logoIn{from{opacity:0;transform:scale(.82) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes lFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hPulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:.95;transform:scale(1.05)}}
+@keyframes breathe{0%,100%{opacity:.04}50%{opacity:.08}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  :root{--NAV:50px;--TAB:42px;--FT:48px}
+  .bar-i .sep,.bar-i span:not([href]){display:none}.bar-i{font-size:.58rem;gap:6px}
+  #nav{padding:0 8px}.tab{font-size:.62rem;padding:0 10px;letter-spacing:1.5px}#ncta{padding:0 12px;font-size:.6rem}
+  .hero{grid-template-columns:1fr;min-height:auto}.hero-l{padding:28px 18px}.hero-logo{width:min(190px,66%)}.hero-kpis{flex-wrap:wrap}.kpi{flex:1;min-width:68px}.hero-r{height:200px}
+  .pad,.pad-sm{padding:36px 18px}
+  .div-grid{grid-template-columns:1fr}.dc{height:clamp(260px,65vw,340px)}
+  .dc-desc{max-height:60px !important;opacity:1 !important}.dc-cta{opacity:1 !important;transform:none !important}
+  .stats-head{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}
+  .cli-head{flex-direction:column;align-items:flex-start}
+  .cli-list{grid-template-columns:repeat(2,1fr)}.ci:nth-child(5n){border-right:1px solid var(--bd)}.ci:nth-child(2n){border-right:none}
+  .home-cta{flex-direction:column}.cta-btns{flex-wrap:wrap}
+  .ab-hero{padding:32px 18px}
+  .ab-story{grid-template-columns:1fr}.ab-story .ab-story-r{display:none}.ab-story.pad{padding:32px 18px}
+  .ab-mv{grid-template-columns:1fr}
+  .ab-team{grid-template-columns:1fr}.ab-team-img{min-height:220px;max-height:280px}.ab-team-r{padding:28px 18px}
+  .svc-hdr{padding:28px 18px}
+  .div-head{padding:32px 18px}
+  .div-cols{grid-template-columns:1fr}
+  .kbox-grid{grid-template-columns:1fr 1fr}
+  .div-banner{height:150px}
+  .feat-main{grid-template-columns:1fr}.feat-big{height:240px}.feat-stack{flex-direction:row}.feat-sm{min-height:160px}
+  .photo-row3{grid-template-columns:1fr 1fr}.pr{height:200px}
+  .ed-panel,.ed-panel.flip{grid-template-columns:1fr;direction:ltr}.ed-img{height:230px}.ed-copy{padding:26px 18px}
+  .drill-layout{grid-template-columns:1fr}.drill-big{min-height:240px}.drill-side{flex-direction:row}.drill-sm{min-height:150px}
+  .photo-half{min-height:240px}
+  .facts-2{grid-template-columns:1fr 1fr}
+  .con-l,.con-r{padding:28px 18px;overflow-y:visible}
+  #ft{height:auto;padding:10px 18px;flex-direction:column;gap:4px;text-align:center}.ft-r{display:none}
+}
+@media(max-width:420px){
+  .feat-stack{flex-direction:column}.drill-side{flex-direction:column}
+  .photo-row3{grid-template-columns:1fr}.pr{height:220px}
+  .cta-btns{flex-direction:column}
+}
+
+/* ── DESKTOP (1024px+) ── */
+@media(min-width:1024px){
+  /* Constrain text column widths for readability */
+  .div-intro-lt,.div-intro-dk{max-width:720px}
+  .div-head{max-width:none}
+  /* Division number bigger on desktop */
+  .div-n-bg{font-size:9rem}
+  /* More padding on large screens */
+  .div-head{padding:clamp(52px,6vw,80px) clamp(40px,6vw,80px)}
+  /* About section padding */
+  .ab-story{padding:clamp(52px,6vw,80px) clamp(40px,6vw,80px)}
+  /* Stats grid — 8 columns looks great on desktop */
+  .stat-grid{grid-template-columns:repeat(8,1fr)}
+  /* Hero left padding */
+  .hero-l{padding-left:clamp(40px,6vw,80px)}
+  /* Photo row 3 — more height on desktop */
+  .pr{height:clamp(260px,28vw,360px)}
+  /* Feature gallery big photo taller on desktop */
+  .feat-big{height:clamp(320px,38vw,480px)}
+  /* Feat row taller */
+  .feat-sm{min-height:clamp(155px,18vw,240px)}
+  /* Editorial panels taller */
+  .ed-panel{min-height:clamp(380px,44vw,520px)}
+  /* Drill layout taller */
+  .drill-big{min-height:clamp(360px,42vw,500px)}
+  /* Better welding photo height */
+  .photo-half{min-height:clamp(340px,40vw,460px)}
+  /* Home division teasers — 4 in a row on desktop, not 2x2 */
+  .div-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ── LARGE DESKTOP (1440px+) ── */
+@media(min-width:1440px){
+  .hero-logo{width:min(460px,68%)}
+  .kn{font-size:2.7rem}
+  .div-head{padding:80px}
+  .ab-story{padding:80px}
+  /* Services text width cap */
+  .bl{max-width:480px}
+}
+
+
+/* ── Division Articles — clear separation ── */
+.div-article{position:relative}
+.div-wh{background:var(--wh)}.div-bg{background:var(--bg)}.div-dk{background:var(--dk)}
+
+/* Thick orange bar at the TOP of every division */
+.div-sep-bar-top{
+  height:5px;
+  background:linear-gradient(90deg,var(--or) 0%,var(--or2) 50%,transparent 100%);
+}
+.div-sep-bar-top-or2{
+  background:linear-gradient(90deg,var(--or2) 0%,var(--or) 50%,transparent 100%);
+}
+
+/* Article header padding */
+.div-article-head{
+  padding:clamp(48px,6vw,72px) clamp(20px,5vw,64px);
+  position:relative;
+}
+
+/* Photos block — sits flush below the header, same article */
+.div-article-photos{background:inherit}
+.div-photos-bg{background:var(--bg)}
+
+
+/* ═══ HUB ════ */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--dk)}
+@media(min-width:700px){.hub-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.hub-grid{grid-template-columns:repeat(4,1fr)}}
+.hub-card{position:relative;overflow:hidden;cursor:pointer;height:220px;background:var(--dk)}
+.hub-card img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.48);transition:filter .35s}
+.hub-card:hover img{filter:brightness(.68)}
+.hub-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,17,30,.9) 0%,transparent 60%)}
+.hub-card-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14px}
+.hub-card-num{font-family:'Oswald',sans-serif;font-size:.48rem;letter-spacing:3px;color:var(--or2);text-transform:uppercase;margin-bottom:4px}
+.hub-card-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.05rem;color:#fff;line-height:1.15;text-transform:uppercase}
+.hub-card-cta{font-size:.5rem;letter-spacing:1.5px;color:var(--or);text-transform:uppercase;margin-top:6px;font-family:'Oswald',sans-serif}
+.hub-card-bar{position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--or);transition:width .35s}
+.hub-card:hover .hub-card-bar{width:100%}
+/* ═══ BACK BUTTON ════ */
+.svc-back{display:inline-flex;align-items:center;gap:10px;background:var(--or);border:none;cursor:pointer;font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2px;color:#fff;text-transform:uppercase;padding:14px clamp(20px,4vw,52px);width:100%}
+.svc-back:hover{background:var(--dk)}
+.svc-back svg{width:14px;height:14px;flex-shrink:0}
+/* ═══ SUB-PAGES ════ */
+.sp-hero{position:relative;overflow:hidden;height:260px}
+@media(min-width:768px){.sp-hero{height:340px}}
+.sp-hero img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.42)}
+.sp-hero-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,4vw,52px);background:linear-gradient(transparent 20%,rgba(7,17,30,.88))}
+.sp-hero-num{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:3px;color:var(--or2);text-transform:uppercase;margin-bottom:6px}
+.sp-hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.8rem,4vw,3.2rem);color:#fff;text-transform:uppercase;line-height:1.05}
+.sp-body{display:grid;grid-template-columns:1fr}
+@media(min-width:860px){.sp-body{grid-template-columns:1fr 1fr}}
+.sp-info{padding:clamp(24px,4vw,52px);background:#fff}
+.sp-kpis{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(232,120,32,.15)}
+.sp-kpi-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;color:var(--or2);line-height:1}
+.sp-kpi-l{font-size:.46rem;letter-spacing:2px;color:rgba(0,0,0,.3);text-transform:uppercase;margin-top:2px}
+.sp-desc{font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:16px}
+.sp-list{font-size:.84rem;margin-bottom:24px}
+.sp-gallery{background:#07111e;display:flex;flex-direction:column}
+/* ═══ SLIDESHOW ════ */
+.cf{position:relative;background:#07111e;overflow:hidden;width:100%;height:500px}
+.cfs{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:flex;align-items:center;justify-content:center}
+.cfs.active{opacity:1}
+.cfs img{width:100%;height:500px;object-fit:contain;object-position:center;background:#07111e;display:block}
+.cf-cap{position:absolute;bottom:0;left:0;right:0;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(7,17,30,.9));pointer-events:none}
+.cf-cap b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.92rem;color:#fff;text-transform:uppercase}
+.cf-cap span{display:block;font-family:'Oswald',sans-serif;font-size:.48rem;letter-spacing:2.5px;color:var(--or2);text-transform:uppercase;margin-top:2px}
+.cf-btns{position:absolute;bottom:10px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none;z-index:5}
+.cf-btns button{pointer-events:all;background:rgba(7,17,30,.75);border:1px solid rgba(232,120,32,.4);color:var(--or2);font-size:1.4rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:2px;padding:0;flex-shrink:0}
+.cf-btns button:hover{background:rgba(232,120,32,.28)}
+.cf-dots{display:flex;gap:7px;align-items:center}
+.cfdot,.cfdon{width:7px;height:7px;border-radius:50%;cursor:pointer;transition:background .2s;pointer-events:all}
+.cfdot{background:rgba(255,255,255,.28)}.cfdon{background:var(--or)}
+/* ═══ MARIO ════ */
+.mario-wrap{width:180px;height:220px;overflow:hidden;border-radius:3px;flex-shrink:0;border:2px solid rgba(232,120,32,.4)}
+.mario-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+
+/* ─ Service tags on homepage ─ */
+.svc-tag{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.5px;color:var(--dk);font-weight:500}
+
+
+/* ─ Animated Mario Profile ─ */
+.md-profile-wrap{position:relative;width:210px;height:210px;flex-shrink:0}
+.md-profile-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--or) 0deg,var(--or2) 90deg,transparent 120deg,transparent 360deg);animation:md-spin 3s linear infinite}
+@keyframes md-spin{to{transform:rotate(360deg)}}
+.md-profile-img{position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:var(--dk2)}
+.md-profile-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.md-profile-badge{position:absolute;bottom:4px;right:4px;background:var(--or);color:#fff;font-family:'Oswald',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:1.5px;padding:3px 7px;border-radius:10px;border:2px solid #fff}
+.md-profile-text{display:flex;flex-direction:column;justify-content:center}
+.md-row{display:flex;align-items:center;gap:20px;background:var(--dk2);padding:18px 20px;border-left:3px solid var(--or);margin-bottom:20px;border-radius:4px}
+
+</style>
+</head>
+<body>
+<div id="shell">
+<header id="bar"><div class="bar-logo" onclick="go('home')"><img src="assets/img-f26776517c32.png" alt="The 6000 Investments" style="height:36px;width:auto;object-fit:contain"></div><div class="bar-i"><span>Ondangwa, Namibia</span><span class="sep">&middot;</span><a href="tel:+264652422274">+264 65 242 274</a><span class="sep">&middot;</span><a href="tel:+264811606000">081 160 6000</a><span class="sep">&middot;</span><a href="mailto:info@the6000nam.com">info@the6000nam.com</a></div></header>
+<nav id="nav"><button class="tab on" id="t-home" onclick="go('home')">Home</button><button class="tab" id="t-about" onclick="go('about')">About Us</button><button class="tab" id="t-services" onclick="go('services')">Services</button><button class="tab" id="t-contact" onclick="go('contact')">Contact</button><button id="ncta" onclick="go('contact')">Get a Quote &#8594;</button></nav>
+<main id="pages">
+<div class="pg on" id="pg-home">
+<section class="hero"><div class="hero-l"><div class="hero-logo"><img src="assets/img-f26776517c32.png" alt="The 6000 Investments" style="width:100%;height:auto;object-fit:contain"></div><p class="hero-tag">Moving Namibia Forward &mdash;<br><strong>By Land, By Trade, By Build.</strong></p><p class="hero-desc">A proudly Namibian multi-sector investment group operating across transport, construction, drilling and vehicle workshop services since 2006.</p><div class="hero-btns"><button class="btn b-or" onclick="go('services')">Our Services &#8594;</button> <button class="btn b-ol" onclick="go('about')">About Us</button> <button class="btn b-wh" onclick="go('contact')">Get a Quote</button></div><div style="margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)">
+<p style="font-size:.78rem;color:rgba(255,255,255,.32);line-height:1.7;font-family:'Oswald',sans-serif;letter-spacing:2px;text-transform:uppercase">Established 2006 &nbsp;&middot;&nbsp; Ondangwa, Namibia &nbsp;&middot;&nbsp; SADC Region</p>
+</div></div><div class="hero-r"><img src="assets/img-5f9290db3e57.jpg" alt="The 6000 Investments &mdash; Own Fleet on the Road"><div class="hero-fade"></div><div class="hero-badge"><b>6000 Transport</b><span>Scania &amp; Volvo Fleet</span></div></div></section>
+<section class="home-divs pad"><div class="ey ey-mu" style="margin-bottom:6px">What We Do</div><div class="dsp" style="font-size:clamp(1.9rem,3.8vw,3rem);color:var(--tx)">Our <span style="color:var(--or)">Services</span></div><p style="font-size:.86rem;color:var(--mu);margin-top:10px;line-height:1.7;max-width:520px">Transport, construction, drilling, vehicle repairs, solar panels, panel beating and clearing — six divisions serving Namibia since 2006.</p><div class="div-grid"><div class="dc" onclick="go('svc-transport')"><img src="assets/img-79f5c384d453.jpg" alt="Transport"><div class="dc-num">01</div><div class="dc-ov"></div><div class="dc-body"><div class="dc-tag">Transport</div><div class="dc-title">Transport &amp; Logistics</div><div class="dc-desc">40-vehicle Scania fleet. SADC-wide.</div><div class="dc-bar"></div><div class="dc-cta">View &#8594;</div></div></div><div class="dc" onclick="go('svc-construction')"><img src="assets/img-6ebadeccdb95.jpg" alt="Construction"><div class="dc-num">02</div><div class="dc-ov"></div><div class="dc-body"><div class="dc-tag">Construction</div><div class="dc-title">Construction &amp; Infrastructure</div><div class="dc-desc">Government and private projects.</div><div class="dc-bar"></div><div class="dc-cta">View &#8594;</div></div></div><div class="dc" onclick="go('svc-drilling')"><img src="assets/img-1ee24fc82faf.jpg" alt="Drilling"><div class="dc-num">03</div><div class="dc-ov"></div><div class="dc-body"><div class="dc-tag">Drilling</div><div class="dc-title">Mud &amp; Rock Drilling</div><div class="dc-desc">Super Rock rig to 470m.</div><div class="dc-bar"></div><div class="dc-cta">View &#8594;</div></div></div><div class="dc" onclick="go('services')"><img src="assets/img-21296cadcf79.jpg" alt="Services"><div class="dc-num">+4</div><div class="dc-ov"></div><div class="dc-body"><div class="dc-tag">More Services</div><div class="dc-title">Repairs, Solar &amp; More</div><div class="dc-desc">Workshop, solar panels and clearing services.</div><div class="dc-bar"></div><div class="dc-cta">All Services &#8594;</div></div></div></div><div style="margin-top:28px;padding:24px 0 0;border-top:1px solid rgba(0,0,0,.07)"><div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:22px"><span class="svc-tag">&#10003; Transport &amp; Logistics</span><span class="svc-tag">&#10003; Construction &amp; Infrastructure</span><span class="svc-tag">&#10003; Mud &amp; Rock Drilling</span><span class="svc-tag">&#10003; Workshop Services</span><span class="svc-tag">&#10003; Welding &amp; Panel Beating</span><span class="svc-tag">&#10003; Spray Painting</span><span class="svc-tag">&#10003; Truck and Trailer Repair</span><span class="svc-tag">&#10003; Small Vehicle Repair</span><span class="svc-tag">&#10003; Solar Panels &amp; Pumps</span><span class="svc-tag">&#10003; Clearing &amp; Forwarding</span></div><button class="btn b-or" onclick="go('services')" style="padding:13px 32px;font-size:.9rem">View All Services &#8594;</button></div></section>
+<section class="home-stats pad"><div class="stats-head"><div><div class="ey ey-wh">By The Numbers</div><div class="dsp" style="font-size:clamp(1.9rem,3.8vw,3rem);color:#fff">The Scale of <span style="color:var(--or2)">The 6000</span></div></div><p style="font-size:.84rem;color:rgba(255,255,255,.35);line-height:1.9;max-width:320px">Established in Ondangwa in 2006 and growing every year across four divisions.</p></div><div class="stat-grid"><div class="sb"><div class="sb-n">40</div><div class="sb-l">Fleet Vehicles</div></div><div class="sb"><div class="sb-n">36T</div><div class="sb-l">Max Payload</div></div><div class="sb"><div class="sb-n">25</div><div class="sb-l">Flat-Decks</div></div><div class="sb"><div class="sb-n">15</div><div class="sb-l">Tautliners</div></div><div class="sb"><div class="sb-n">470m</div><div class="sb-l">Drill Depth</div></div><div class="sb"><div class="sb-n">SADC</div><div class="sb-l">Region</div></div><div class="sb"><div class="sb-n">2006</div><div class="sb-l">Founded</div></div></div></section>
+<section class="home-cli pad"><div class="cli-head"><div><div class="ey ey-or">Trusted By</div><div class="dsp" style="font-size:clamp(1.9rem,3.8vw,3rem);color:var(--tx)">Our Main <span style="color:var(--or)">Clients</span></div></div><p style="font-size:.84rem;color:var(--mu);max-width:260px;line-height:1.7">The 6000 Investments serves a vast and growing client base across Namibia and the SADC region — from government ministries to major corporates. Below are some of our key clients.</p></div><div class="lmw"><div class="lm"><div class="lc"><img src="assets/img-fd9aff157466.png" alt="Ohorongo"></div><div class="lc"><img src="assets/img-158053b03c13.png" alt="Cheetah"></div><div class="lc"><img src="assets/img-cd0062b5533c.png" alt="Namibia Breweries"></div><div class="lc"><img src="assets/img-dfa52e65550c.png" alt="Build It"></div><div class="lc"><img src="assets/img-a17f01063618.png" alt="Kambwa"></div><div class="lc"><img src="assets/img-94f7f8acbe7b.png" alt="Khulani"></div><div class="lc"><img src="assets/img-79590b2644fa.png" alt="Core Catering"></div><div class="lc"><img src="assets/img-fd9aff157466.png" alt="Ohorongo"></div><div class="lc"><img src="assets/img-158053b03c13.png" alt="Cheetah"></div><div class="lc"><img src="assets/img-cd0062b5533c.png" alt="Namibia Breweries"></div><div class="lc"><img src="assets/img-dfa52e65550c.png" alt="Build It"></div><div class="lc"><img src="assets/img-a17f01063618.png" alt="Kambwa"></div><div class="lc"><img src="assets/img-94f7f8acbe7b.png" alt="Khulani"></div><div class="lc"><img src="assets/img-79590b2644fa.png" alt="Core Catering"></div></div></div><div class="lmw" style="margin-top:8px"><div class="lm r"><div class="lc"><img src="assets/img-79590b2644fa.png" alt="Core Catering"></div><div class="lc"><img src="assets/img-94f7f8acbe7b.png" alt="Khulani"></div><div class="lc"><img src="assets/img-a17f01063618.png" alt="Kambwa"></div><div class="lc"><img src="assets/img-dfa52e65550c.png" alt="Build It"></div><div class="lc"><img src="assets/img-cd0062b5533c.png" alt="Namibia Breweries"></div><div class="lc"><img src="assets/img-158053b03c13.png" alt="Cheetah"></div><div class="lc"><img src="assets/img-fd9aff157466.png" alt="Ohorongo"></div><div class="lc"><img src="assets/img-79590b2644fa.png" alt="Core Catering"></div><div class="lc"><img src="assets/img-94f7f8acbe7b.png" alt="Khulani"></div><div class="lc"><img src="assets/img-a17f01063618.png" alt="Kambwa"></div><div class="lc"><img src="assets/img-dfa52e65550c.png" alt="Build It"></div><div class="lc"><img src="assets/img-cd0062b5533c.png" alt="Namibia Breweries"></div><div class="lc"><img src="assets/img-158053b03c13.png" alt="Cheetah"></div><div class="lc"><img src="assets/img-fd9aff157466.png" alt="Ohorongo"></div></div></div><div class="cli-list"><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Ohorongo Cement</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Cheetah Cement</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Namibia Breweries</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Build It Namibia</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Kambwa Trading</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">R &amp; B Timber Group</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Wire Force Ltd</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Solid Doors</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Pro Roof Steel</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Synman Transport</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Rani Traders CC</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">BSI Exports</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Biggy Brands</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Malls Tiles</div></div><div class="ci"><div class="ci-dot"></div><div class="ci-nm">Brayton's</div></div></div></section>
+<section class="home-cta pad-sm"><div><div class="cta-h">Ready to Work<br>With <em>The 6000?</em></div><p class="cta-p">Transport, construction, drilling or vehicle workshop services &mdash; we have the fleet, the rig and the team.</p></div><div class="cta-btns"><button class="btn b-or" onclick="go('contact')" style="padding:11px 24px">Get a Quote &#8594;</button><button class="btn b-ol" onclick="go('services')" style="padding:10px 20px">Our Services</button></div></section>
+</div>
+<div class="pg" id="pg-about">
+<div class="ab-hero"><img class="ab-wm" src="assets/img-f26776517c32.png" alt="" style="height:260px;width:auto;object-fit:contain"><div class="ab-hero-inner"><div class="ey ey-wh">Est. 2006 &mdash; Ondangwa, Namibia</div><div class="dsp" style="font-size:clamp(2.8rem,7.5vw,6.5rem);color:#fff;margin-bottom:14px">BUILT IN<br><span style="color:var(--or2)">NAMIBIA.</span></div><div style="height:2px;width:38px;background:var(--or);margin-bottom:18px"></div><p style="font-size:.9rem;color:rgba(255,255,255,.45);line-height:1.9;max-width:480px;margin-bottom:22px">From a single vision in Ondangwa to a 40-fleet multi-sector group spanning transport, drilling, construction and vehicle workshop services.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b-or" onclick="go('contact')">Contact Us &#8594;</button> <button class="btn b-ol" onclick="go('services')">Our Services</button></div></div></div>
+<div class="ab-story pad"><div><div class="ey ey-or">Our Story</div><div class="dsp" style="font-size:clamp(1.8rem,3.2vw,2.8rem);color:var(--tx);margin-bottom:20px">Invested in<br><span style="color:var(--or)">Namibia's</span> Growth</div><div class="md-row"><div class="md-profile-wrap"><div class="md-profile-ring"></div><div class="md-profile-img"><img src="assets/img-c493d372ddf1.jpg" alt="Mr Mario M. Upite"></div><div class="md-profile-badge">MD</div></div><div><div class="md-nm">Mr. Mario M. Upite</div>
+<div class="md-rl">Managing Director</div>
+<div class="md-rl">Namibia Chamber of Commerce and Industry Director</div></div></div><p class="sp">The 6000 Investments was founded in Ondangwa in <strong>2006</strong> with a commitment to building a Namibian company of integrity and scale. What began in transport has grown into four active divisions serving government, mining, retail and agricultural clients across Namibia.</p><p class="sp">Today we operate a <strong>40-vehicle fleet</strong> of Scania and Volvo trucks, a Super Rock drill rig capable of reaching <strong>470 metres</strong>, active construction projects across northern Namibia, and a full-service vehicle workshop offering repairs, panel beating, spray painting and welding.</p><p class="sp">Our Managing Director, <strong>Mr. Mario M. Upite</strong>, serves as a Director of the Namibia Chamber of Commerce and Industry &mdash; a reflection of our standing in the Namibian business community.</p><div class="facts-2"><div class="fact"><div class="fact-n">40</div><div class="fact-l">Fleet Vehicles</div></div><div class="fact"><div class="fact-n">36T</div><div class="fact-l">Max Payload</div></div><div class="fact"><div class="fact-n">470m</div><div class="fact-l">Drill Depth</div></div><div class="fact"><div class="fact-n">2006</div><div class="fact-l">Founded</div></div></div><div style="margin-top:20px"><button class="btn b-or" onclick="go('contact')">Contact Us &#8594;</button></div></div><div class="ab-story-r"><div class="ab-q"><p class="aq">&ldquo;To be the industry expert in Namibia&rsquo;s transportation and construction sector, upholding a reputation of reliability and strict business ethics.&rdquo;</p><div class="aq-nm">Our Vision</div><div class="aq-role">The 6000 Investments</div></div></div></div>
+<div class="ab-mv"><div class="mvc m"><div class="mvc-bg">M</div><div class="ey ey-wh" style="margin-bottom:12px">Mission</div><div class="mvc-t">Realising Our Potential</div><p class="mvc-b">To provide transportation, construction, drilling, vehicle workshop, solar and clearing services that consistently meet our customers&rsquo; expectations &mdash; on time, in full, without issue.</p></div><div class="mvc v"><div class="mvc-bg">V</div><div class="ey ey-wh" style="margin-bottom:12px">Vision</div><div class="mvc-t">Industry Leadership</div><p class="mvc-b">To be Namibia&rsquo;s leading multi-sector investment company across transport, construction, drilling, workshop, energy and logistics &mdash; upholding reliability, strict ethics and sustainable practices for every customer.</p></div></div>
+<div class="ab-team"><div class="ab-team-img"><img src="assets/img-0c602c4847d1.jpg" alt="The 6000 Investments Team"></div><div class="ab-team-r"><div class="team-rule"></div><div class="ey ey-wh" style="margin-bottom:12px">Our People</div><div class="dsp" style="font-size:clamp(1.9rem,3.8vw,3.4rem);color:#fff;margin-bottom:12px">The <span style="color:var(--or2)">6000</span><br>Family</div><p style="font-size:.86rem;color:rgba(255,255,255,.52);line-height:1.9">Dedicated, skilled drivers, builders and staff who embody the commitment of The 6000 Investments. Every job, on time, every time.</p><div class="ts-row"><div><div class="ts-n">40+</div><div class="ts-l">Team Members</div></div><div><div class="ts-n">24/7</div><div class="ts-l">Operations</div></div><div><div class="ts-n">100%</div><div class="ts-l">Committed</div></div></div><button class="btn b-or b-sm" onclick="go('contact')" style="margin-top:20px">Work With Us &#8594;</button></div></div>
+</div>
+<div class="pg" id="pg-services"><section class="svc-hdr"><div class="ey ey-wh" style="margin-bottom:8px">Seven Services</div><div class="dsp" style="font-size:clamp(2rem,5vw,4rem);color:#fff">OUR<br><span style="color:var(--or2)">SERVICES</span></div><p style="font-size:.82rem;color:rgba(255,255,255,.38);max-width:420px;margin-top:8px;line-height:1.9">Select a service to learn more.</p></section><div class="hub-grid"><div class="hub-card" onclick="go('svc-transport')"><img src="assets/img-79f5c384d453.jpg" alt="Transport &amp; Logistics"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">01</div><div class="hub-card-title">Transport &amp; Logistics</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div><div class="hub-card" onclick="go('svc-construction')"><img src="assets/img-6ebadeccdb95.jpg" alt="Construction &amp; Infrastructure"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">02</div><div class="hub-card-title">Construction &amp; Infrastructure</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div><div class="hub-card" onclick="go('svc-drilling')"><img src="assets/img-1ee24fc82faf.jpg" alt="Mud &amp; Rock Drilling"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">03</div><div class="hub-card-title">Mud &amp; Rock Drilling</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div><div class="hub-card" onclick="go('svc-repairs')"><img src="assets/img-21296cadcf79.jpg" alt="Truck, Trailer &amp; Car Repairs &amp; Panel Beating"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">04</div><div class="hub-card-title">Workshop Services</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div><div class="hub-card" onclick="go('svc-solar')"><img src="assets/img-1fa3d9cf791b.jpg" alt="Solar Panels &amp; Pumps"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">05</div><div class="hub-card-title">Solar Panels &amp; Pumps</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div><div class="hub-card" onclick="go('svc-clearing')"><img src="assets/img-86b64221a250.jpg" alt="Clearing &amp; Forwarding"><div class="hub-card-ov"></div><div class="hub-card-body"><div class="hub-card-num">06</div><div class="hub-card-title">Clearing &amp; Forwarding</div><div class="hub-card-cta">View Service &#8594;</div></div><div class="hub-card-bar"></div></div></div></div>
+<div class="pg" id="pg-svc-transport"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-79f5c384d453.jpg" alt="Transport &amp; Logistics"><div class="sp-hero-ov"><div class="sp-hero-num">01</div><div class="sp-hero-title">Transport &amp; Logistics</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">40+</div><div class="sp-kpi-l">Vehicles</div></div><div class="sp-kpi"><div class="sp-kpi-n">36T</div><div class="sp-kpi-l">Payload</div></div><div class="sp-kpi"><div class="sp-kpi-n">SADC</div><div class="sp-kpi-l">Coverage</div></div><div class="sp-kpi"><div class="sp-kpi-n">2006</div><div class="sp-kpi-l">Est.</div></div></div><p class="sp-desc">40-vehicle Scania fleet. Flat-decks, tautliners, 36-ton interlinks and abnormal load transport across Namibia and SADC.</p><ul class="bl bl-lt sp-list"><li>Abnormal Load Transport</li><li>Bulk Transport — 36-Ton Interlink Trucks</li><li>25 Flat-Decks and 15 Tautliners</li><li>Livestock Transport</li><li>Oversize and Overweight Loads</li><li>SADC Cross-Border Haulage</li></ul><button class="btn b-or" onclick="go('contact')">Book Transport &#8594;</button></div><div class="sp-gallery"><div class="cf" id="tr" data-n="6" data-c="0">
+<div class="cfs active"><img src="assets/img-ed43d883a7df.jpg" alt="Abnormal Load"><div class="cf-cap"><b>Abnormal Load</b><span>Oversize Specialist</span></div></div>
+<div class="cfs"><img src="assets/img-79f5c384d453.jpg" alt="New-Generation Scania"><div class="cf-cap"><b>New-Generation Scania</b><span>Premium Fleet S770</span></div></div>
+<div class="cfs"><img src="assets/img-07ba4d29d689.jpg" alt="Scania S-Series"><div class="cf-cap"><b>Scania S-Series</b><span>Long-Haul SADC</span></div></div>
+<div class="cfs"><img src="assets/img-2dc83a744750.jpg" alt="Fleet Lineup"><div class="cf-cap"><b>Fleet Lineup</b><span>Ondangwa Hub</span></div></div>
+<div class="cfs"><img src="assets/img-50abdfd7f396.jpg" alt="36-Ton Interlink"><div class="cf-cap"><b>36-Ton Interlink</b><span>Bulk Freight</span></div></div>
+<div class="cfs"><img src="assets/img-86b64221a250.jpg" alt="The 6000 On The Road"><div class="cf-cap"><b>The 6000 On The Road</b><span>Branded Fleet</span></div></div>
+<div class="cf-btns"><button onclick="cfP('tr')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('tr',0)"></span><span class="cfdot" onclick="cfGo('tr',1)"></span><span class="cfdot" onclick="cfGo('tr',2)"></span><span class="cfdot" onclick="cfGo('tr',3)"></span><span class="cfdot" onclick="cfGo('tr',4)"></span><span class="cfdot" onclick="cfGo('tr',5)"></span></div><button onclick="cfN('tr')" aria-label="next">&#8250;</button></div></div></div></div>
+</div>
+<div class="pg" id="pg-svc-construction"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-77d9383ed10b.jpg" alt="Construction &amp; Infrastructure"><div class="sp-hero-ov"><div class="sp-hero-num">02</div><div class="sp-hero-title">Construction &amp; Infrastructure</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">20+</div><div class="sp-kpi-l">Projects</div></div><div class="sp-kpi"><div class="sp-kpi-n">GOV</div><div class="sp-kpi-l">Contracts</div></div><div class="sp-kpi"><div class="sp-kpi-n">PVT</div><div class="sp-kpi-l">Private</div></div><div class="sp-kpi"><div class="sp-kpi-n">CIVIL</div><div class="sp-kpi-l">Works</div></div></div><p class="sp-desc">Government and private sector construction — residential houses, civil works, roads and open market facilities across Namibia.</p><ul class="bl bl-lt sp-list"><li>Government Infrastructure Projects</li><li>Private Sector Construction</li><li>Residential Houses</li><li>Open Market Facilities</li><li>Site Preparation and Earthworks</li><li>Civil and Drainage Works</li></ul><button class="btn b-or" onclick="go('contact')">Get a Quote &#8594;</button></div><div class="sp-gallery"><div class="cf" id="co" data-n="6" data-c="0">
+<div class="cfs active"><img src="assets/img-77d9383ed10b.jpg" alt="Commercial Build"><div class="cf-cap"><b>Commercial Build</b><span>Civil and Structural Works</span></div></div>
+<div class="cfs"><img src="assets/img-6ebadeccdb95.jpg" alt="Residential Construction"><div class="cf-cap"><b>Residential Construction</b><span>Ondangwa Region</span></div></div>
+<div class="cfs"><img src="assets/img-230745996724.jpg" alt="Private Sector Build"><div class="cf-cap"><b>Private Sector Build</b><span>Completed Project</span></div></div>
+<div class="cfs"><img src="assets/img-04a2a5c6036e.jpg" alt="Completed Development"><div class="cf-cap"><b>Completed Development</b><span>The 6000 Construction</span></div></div>
+<div class="cfs"><img src="assets/img-dca7dee6c21f.jpg" alt="Bricklaying in Progress"><div class="cf-cap"><b>Bricklaying in Progress</b><span>The 6000 Team on Site</span></div></div>
+<div class="cfs"><img src="assets/img-ec8f09db10a3.jpg" alt="Structural Build"><div class="cf-cap"><b>Structural Build</b><span>Commercial Construction</span></div></div>
+<div class="cf-btns"><button onclick="cfP('co')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('co',0)"></span><span class="cfdot" onclick="cfGo('co',1)"></span><span class="cfdot" onclick="cfGo('co',2)"></span><span class="cfdot" onclick="cfGo('co',3)"></span><span class="cfdot" onclick="cfGo('co',4)"></span><span class="cfdot" onclick="cfGo('co',5)"></span></div><button onclick="cfN('co')" aria-label="next">&#8250;</button></div></div></div></div></div>
+<div class="pg" id="pg-svc-drilling"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-ff6d317582c8.jpg" alt="Mud &amp; Rock Drilling"><div class="sp-hero-ov"><div class="sp-hero-num">03</div><div class="sp-hero-title">Mud &amp; Rock Drilling</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">470m</div><div class="sp-kpi-l">Max Depth</div></div><div class="sp-kpi"><div class="sp-kpi-n">MUD</div><div class="sp-kpi-l">Mud Drill</div></div><div class="sp-kpi"><div class="sp-kpi-n">ROCK</div><div class="sp-kpi-l">Rock Drill</div></div><div class="sp-kpi"><div class="sp-kpi-n">GOV &amp; PVT</div><div class="sp-kpi-l">Sectors</div></div></div><p class="sp-desc">Super Rock drill rig reaching 470m. Water boreholes, mining and geotechnical projects for government and private clients across Namibia.</p><ul class="bl bl-lt sp-list"><li>Mud and Rock Drilling</li><li>Water Borehole Drilling to 470m</li><li>Government Mining Projects</li><li>Private Sector Mining</li><li>Geotechnical Investigations</li><li>Tank Erection and Pump Installation</li></ul><button class="btn b-or" onclick="go('contact')">Request Drilling &#8594;</button></div><div class="sp-gallery"><div class="cf" id="dr" data-n="7" data-c="0">
+<div class="cfs active"><img src="assets/img-ff6d317582c8.jpg" alt="Super Rock Drill Rig VX 2635A"><div class="cf-cap"><b>Super Rock VX 2635A 6x6</b><span>The 6000 Drill Rig — Powerstar Chassis</span></div></div>
+<div class="cfs"><img src="assets/img-1ee24fc82faf.jpg" alt="Super Rock Drill Rig"><div class="cf-cap"><b>Super Rock Drill Rig</b><span>In Operation</span></div></div>
+<div class="cfs"><img src="assets/img-768e3785a9c5.jpg" alt="Water Borehole"><div class="cf-cap"><b>Water Borehole</b><span>To 470m Depth</span></div></div>
+<div class="cfs"><img src="assets/img-efca2b6aa415.jpg" alt="On-Site Deployment"><div class="cf-cap"><b>On-Site Deployment</b><span>Government and Private</span></div></div>
+<div class="cfs"><img src="assets/img-80a9d6b471de.jpg" alt="Water Tank Erection"><div class="cf-cap"><b>Water Tank Erection</b><span>Tank Installation</span></div></div>
+<div class="cfs"><img src="assets/img-41e6ffe4587c.jpg" alt="Multi-Tank Storage"><div class="cf-cap"><b>Multi-Tank Storage</b><span>Elevated Infrastructure</span></div></div>
+<div class="cfs"><img src="assets/img-d1aa9e63ba41.jpg" alt="Project Handover"><div class="cf-cap"><b>Project Handover</b><span>Drilling Services</span></div></div>
+<div class="cf-btns"><button onclick="cfP('dr')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('dr',0)"></span><span class="cfdot" onclick="cfGo('dr',1)"></span><span class="cfdot" onclick="cfGo('dr',2)"></span><span class="cfdot" onclick="cfGo('dr',3)"></span><span class="cfdot" onclick="cfGo('dr',4)"></span><span class="cfdot" onclick="cfGo('dr',5)"></span><span class="cfdot" onclick="cfGo('dr',6)"></span></div><button onclick="cfN('dr')" aria-label="next">&#8250;</button></div></div></div></div></div>
+<div class="pg" id="pg-svc-repairs"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-21296cadcf79.jpg" alt="Workshop Services"><div class="sp-hero-ov"><div class="sp-hero-num">04</div><div class="sp-hero-title">Workshop Services</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">TRUCK</div><div class="sp-kpi-l">Trucks</div></div><div class="sp-kpi"><div class="sp-kpi-n">VEHICLE</div><div class="sp-kpi-l">Small Vehicles</div></div><div class="sp-kpi"><div class="sp-kpi-n">PANEL</div><div class="sp-kpi-l">Beating</div></div><div class="sp-kpi"><div class="sp-kpi-n">WELD</div><div class="sp-kpi-l">Welding</div></div></div><p class="sp-desc">Full-service vehicle workshop in Ondangwa — truck and trailer repairs, small vehicle repairs, panel beating, spray painting, and welding services including rim, tank, block and aluminium welding.</p><ul class="bl bl-lt sp-list"><li>Truck and Trailer Repairs — All Makes and Models</li><li>Small Vehicle Repairs</li><li>Panel Beating</li><li>Welding — Rim, Tank and Block Welding</li><li>Aluminium Welding and Fabrication</li><li>Body Work and Spray Painting</li></ul><button class="btn b-or" onclick="go('contact')">Book a Service &#8594;</button></div><div class="sp-gallery"><div class="cf" id="pb" data-n="2" data-c="0">
+<div class="cfs active"><img src="assets/img-21296cadcf79.jpg" alt="Workshop Services"><div class="cf-cap"><b>Workshop Services</b><span>Truck and Vehicle Repairs</span></div></div>
+<div class="cfs"><img src="assets/img-2dc83a744750.jpg" alt="Heavy Vehicle Servicing"><div class="cf-cap"><b>Heavy Vehicle Servicing</b><span>All Makes and Models</span></div></div>
+<div class="cf-btns"><button onclick="cfP('pb')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('pb',0)"></span><span class="cfdot" onclick="cfGo('pb',1)"></span></div></div></div></div></div></div><div class="pg" id="pg-svc-solar"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-1fa3d9cf791b.jpg" alt="Solar Panels &amp; Pumps"><div class="sp-hero-ov"><div class="sp-hero-num">05</div><div class="sp-hero-title">Solar Panels &amp; Pumps</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">SOLAR</div><div class="sp-kpi-l">Panels</div></div><div class="sp-kpi"><div class="sp-kpi-n">PUMPS</div><div class="sp-kpi-l">Install</div></div><div class="sp-kpi"><div class="sp-kpi-n">TEST</div><div class="sp-kpi-l">Testing</div></div><div class="sp-kpi"><div class="sp-kpi-n">NAM</div><div class="sp-kpi-l">Nationwide</div></div></div><p class="sp-desc">Supply, installation and testing of solar panels and pumps for residential, commercial and agricultural applications across Namibia.</p><ul class="bl bl-lt sp-list"><li>Supply and Installation of Solar Panels</li><li>Supply and Installation of Pumps</li><li>Pump Testing</li><li>Water and Irrigation Systems</li><li>Residential and Commercial Solar</li></ul><button class="btn b-or" onclick="go('contact')">Get a Quote &#8594;</button></div><div class="sp-gallery"><div class="cf" id="sp" data-n="1" data-c="0">
+<div class="cfs active"><img src="assets/img-1fa3d9cf791b.jpg" alt="Solar Panel and Pump Installation"><div class="cf-cap"><b>Solar Panel and Pump Installation</b><span>The 6000 Energy Solutions</span></div></div>
+<div class="cf-btns"><button onclick="cfP('sp')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('sp',0)"></span></div><button onclick="cfN('sp')" aria-label="next">&#8250;</button></div></div></div></div></div>
+<div class="pg" id="pg-svc-clearing"><button class="svc-back" onclick="go('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> All Services</button><div class="sp-hero"><img src="assets/img-86b64221a250.jpg" alt="Clearing &amp; Forwarding"><div class="sp-hero-ov"><div class="sp-hero-num">06</div><div class="sp-hero-title">Clearing &amp; Forwarding</div></div></div><div class="sp-body"><div class="sp-info"><div class="sp-kpis"><div class="sp-kpi"><div class="sp-kpi-n">LIC.</div><div class="sp-kpi-l">Licensed</div></div><div class="sp-kpi"><div class="sp-kpi-n">SADC</div><div class="sp-kpi-l">Region</div></div><div class="sp-kpi"><div class="sp-kpi-n">FERT.</div><div class="sp-kpi-l">Fertilizer</div></div><div class="sp-kpi"><div class="sp-kpi-n">COAL</div><div class="sp-kpi-l">Charcoal</div></div></div><p class="sp-desc">Licensed customs clearing agent. We trade fertilizers, charcoal and agricultural commodities across the SADC region.</p><ul class="bl bl-lt sp-list"><li>Customs Clearing (Licensed Agent)</li><li>Import and Export Documentation</li><li>Fertilizer Supply and Distribution</li><li>Charcoal Trading and Export</li><li>Agricultural Commodity Trading</li></ul><button class="btn b-or" onclick="go('contact')">Enquire &#8594;</button></div><div class="sp-gallery"><div class="cf" id="cl" data-n="2" data-c="0">
+<div class="cfs active"><img src="assets/img-86b64221a250.jpg" alt="Fleet at Depot"><div class="cf-cap"><b>Fleet at Depot</b><span>The 6000 — Ready for Dispatch</span></div></div>
+<div class="cfs"><img src="assets/img-b23e57a39ee5.jpg" alt="The 6000 Scania Fleet"><div class="cf-cap"><b>The 6000 Scania Fleet</b><span>Clearing and Forwarding — SADC</span></div></div>
+<div class="cf-btns"><button onclick="cfP('cl')" aria-label="prev">&#8249;</button><div class="cf-dots"><span class="cfdon" onclick="cfGo('cl',0)"></span><span class="cfdot" onclick="cfGo('cl',1)"></span></div><button onclick="cfN('cl')" aria-label="next">&#8250;</button></div></div></div></div></div>
+<div class="pg" id="pg-contact"><div class="con-l"><img class="con-wm" src="assets/img-f26776517c32.png" alt="" style="height:200px;width:auto;object-fit:contain"><div style="position:relative;z-index:1"><div class="ey ey-wh" style="margin-bottom:8px">Reach Us</div><div class="dsp" style="font-size:clamp(1.9rem,3.8vw,4rem);color:#fff;margin-bottom:4px">CONTACT<br><span style="color:var(--or2)">THE 6000</span></div><div style="height:2px;width:34px;background:var(--or);margin:14px 0 20px"></div><div class="con-rows"><div class="con-row"><div class="con-ic">HQ</div><div><div class="con-lbl">Headquarters</div><div class="con-val">Omuthiya &mdash; Ondangwa Main Road<br>Oshikoto Region, Namibia<br>P.O. Box 3023, Ondangwa</div></div></div><div class="con-row"><div class="con-ic">TEL</div><div><div class="con-lbl">Phone</div><div class="con-val"><a href="tel:+264652422274">+264 65 242 274</a><br><a href="tel:+264811606000">081 160 6000</a></div></div></div><div class="con-row"><div class="con-ic">MAIL</div><div><div class="con-lbl">Email</div><div class="con-val"><a href="mailto:info@the6000nam.com">info@the6000nam.com</a></div></div></div><div class="con-row"><div class="con-ic">WEB</div><div><div class="con-lbl">Website</div><div class="con-val"><a href="https://www.the6000nam.com" target="_blank" rel="noopener">www.the6000nam.com</a></div></div></div></div></div></div><div class="con-r"><div class="ey ey-or" style="margin-bottom:10px">Get In Touch</div><div class="dsp" style="font-size:clamp(1.6rem,2.4vw,2.3rem);color:var(--tx);margin-bottom:8px">Reach Us<br><span style="color:var(--or)">Directly</span></div><div style="height:2px;width:34px;background:var(--or);margin:12px 0 16px"></div><p style="font-size:.86rem;color:var(--mid);line-height:1.88">Transport, construction, drilling or vehicle workshop services &mdash; whatever you need, we are ready to deliver.</p><p style="font-size:.72rem;color:var(--mu);margin-top:5px">Monday to Saturday &mdash; 07:00 to 18:00 WAT</p><div class="abtns"><a class="abtn wa" href="https://wa.me/264811606000?text=Hello%20The%206000%20Investments%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Us</a><a class="abtn em" href="mailto:info@the6000nam.com?subject=Service%20Enquiry%20%E2%80%94%20The%206000%20Investments&body=Hello%2C%0A%0AName%3A%20%0APhone%3A%20%0AService%20Required%3A%20%0ADetails%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email Us</a></div></div>
+</div>
+</main>
+<footer id="ft"><span class="ft-l">The 6000 Investments &mdash; Moving Namibia Forward Since 2006</span><span class="ft-r">Oshikoto Region, Namibia &nbsp;&middot;&nbsp; Website by Cantex Investment CC</span></footer>
+</div>
+<script>
+var ALL_PAGES=['home','about','services','svc-transport','svc-construction','svc-drilling','svc-repairs','svc-solar','svc-clearing','contact'];
+function go(id){
+  ALL_PAGES.forEach(function(p){
+    var pg=document.getElementById('pg-'+p);
+    var tb=document.getElementById('t-'+p);
+    if(pg)pg.className='pg';
+    if(tb)tb.className='tab';
+  });
+  var t=document.getElementById('pg-'+id);
+  if(t){t.className='pg on';t.scrollTop=0;}
+  var tabId=(id.indexOf('svc-')===0)?'t-services':'t-'+id;
+  var tab=document.getElementById(tabId);
+  if(tab)tab.className='tab on';
+}
+var _cf={};
+function cfInit(){
+  document.querySelectorAll('.cf').forEach(function(el){
+    var id=el.id,n=+el.getAttribute('data-n');
+    _cf[id]={c:0,n:n,t:null};_cfTimer(id);
+  });
+}
+function _cfTimer(id){
+  clearInterval(_cf[id].t);
+  _cf[id].t=setInterval(function(){cfN(id);},3800);
+}
+function cfGo(id,i){
+  var s=_cf[id],el=document.getElementById(id);
+  if(!s||!el)return;
+  s.c=((i%s.n)+s.n)%s.n;
+  el.querySelectorAll('.cfs').forEach(function(sl,k){sl.className='cfs'+(k===s.c?' active':'');});
+  el.querySelectorAll('.cf-dots span').forEach(function(d,k){d.className=k===s.c?'cfdon':'cfdot';});
+  _cfTimer(id);
+}
+function cfP(id){cfGo(id,_cf[id].c-1);}
+function cfN(id){cfGo(id,_cf[id].c+1);}
+document.addEventListener('DOMContentLoaded',cfInit);
+</script>
+</body>
+</html<
